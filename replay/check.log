@@ -1,0 +1,8 @@
+q = 1 nonzero labelings rejected by final probe: 2
+q = 2 nonzero labelings rejected by final probe: 26
+q = 3 nonzero labelings rejected by final probe: 728
+q = 4 nonzero labelings rejected by final probe: 59048
+q = 1..12, inverse interpolation columns: 364
+All 12 exponent patterns distinct within their own degree bound.
+Clock path pairs: 262144 max hits at one step: 2
+PASS. These are finite identities, not tests of weak convergence.

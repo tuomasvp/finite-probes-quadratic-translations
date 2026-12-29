@@ -1,0 +1,354 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsfonts,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[top=24mm,bottom=25mm,left=25mm,right=25mm,headheight=14pt,footskip=24pt]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Finite Probes for Quadratic Translations: A Sharp Simultaneous Threshold and Weak-Limit Rigidity},pdfauthor={Tuomas Peronvuo}}
+\allowdisplaybreaks[2]
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathrm H}
+\newcommand{\II}{\mathrm I}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\law}{\operatorname{Law}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Cl}{\overline{Y}}
+\newcommand{\ol}{\overline}
+\newcommand{\mat}[4]{\left(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\right)}
+\newcommand{\du}{\,\mathrm du}
+\newcommand{\dt}{\,\mathrm dt}
+\newcommand{\restr}{\,\big|\,}
+\newcommand{\nn}[1]{\left\lfloor b^n #1\right\rfloor}
+\newcommand{\pf}{\mathcal B}
+\newcommand{\q}[2]{[#1]_{#2}}
+\newcommand{\FO}{\mathsf F}
+\newcommand{\Ent}{h_{\rm j}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\Lmad}{\mathbf{LMad}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vp}{v_p}
+\newcommand{\oo}{\mathcal O}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Pp}{\mathbb P^1(\Qp)}
+\newcommand{\ZP}{\mathbb Z[1/p]}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Bdim}{\overline{\dim}_{\rm B}}
+\newcommand{\sL}{\mathrm{SL}_2}
+\newcommand{\sU}{\mathrm{U}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lam}{\lambda}
+\newcommand{\mb}{m_X}
+\newcommand{\sH}{\mathsf H}
+\newcommand{\ssig}{\mathsf S}
+\newcommand{\nnorm}[1]{\left\|#1\right\|}
+\newcommand{\ds}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\hg}[1]{\max(1,|#1|)}
+\newcommand{\al}{\boldsymbol\alpha}
+\newcommand{\ttt}{\boldsymbol\theta}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\rd}[2]{\operatorname{dist}(#1,#2\Z)}
+\newcommand{\Bad}{\mathrm{Bad}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sm}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+
+\title[Finite Probes for Quadratic Translations]{Finite Probes for Quadratic Translations: A Sharp Simultaneous Threshold and Weak-Limit Rigidity}
+\author{Tuomas Peronvuo}
+\address{Independent Researcher}
+\date{December 28, 2026}
+\subjclass[2020]{37A17, 11J13, 15A63, 22E40}
+\keywords{Quadratic translations, dense subgroups, homogeneous dynamics, weak limits, rank-one matrices, Eisenstein criterion}
+
+\begin{document}
+
+\begin{abstract}
+Let $E=\R^{m\times n}$, $E'=\R^{n\times m}$, and $q=mn$. We prove a sharp simultaneous threshold for quadratic translation generation: for independent random matrices $t_1,\dots,t_k\in E$ whose laws charge no zero set of any nonzero polynomial of degree at most two, the additive subgroup $\sum_{i=1}^k \Z\,t_i w t_i$ is dense in $E$ simultaneously for all $w\in E'\setminus\{0\}$ almost surely when $k\ge 2q$, and fails almost surely when $k<2q$. We also construct an explicit deterministic tuple of $2q$ rank-one matrices achieving this simultaneous density via Lagrange interpolation and Eisenstein's criterion at~$2$. In Section~5, we apply this fixed-marginal threshold to the relative rigidity framework of~\cite{PerClocks}, anchoring at the original future and drawing $2q$ independent fresh futures before taking the weak limit so that dense projective translation invariance persists without passing conditional kernels through the weak limit.
+\end{abstract}
+
+\maketitle
+
+\section{The simultaneous test}
+Let $E=\R^{m\times n}$, $E'=\R^{n\times m}$, $m,n\ge1$ and
+$q=mn$. A probability on $E$ is called admissible here if it
+charges no zero set of any nonzero real polynomial of degree
+at most two. Translates are admissible as well.
+For $T=(t_1,\ldots,t_k)\in E^k$ consider the property
+\begin{equation}\label{test}
+\forall w\in E'\setminus\{0\},\qquad
+\overline{\sum_{i=1}^k\Z\, t_i w t_i}=E .
+\end{equation}
+\begin{theorem}\label{sharp}
+For independent $t_i$ with admissible laws, \eqref{test} holds
+almost surely for $k\ge2q$ and fails almost surely for $k<2q$.
+There are explicit deterministic tuples of $2q$ rank-one
+matrices satisfying \eqref{test}.
+\end{theorem}
+The lower bound concerns simultaneous testing. It does not
+assert that the original rigidity problem needs this many
+samples, or that a preassigned $w$ is as hard to test.
+
+
+\section{Upper bound}
+A subgroup of Euclidean space fails to be dense precisely
+when a nonzero real linear functional takes integer values on it.
+Indeed a proper closed subgroup is a vector subspace plus
+a discrete lattice in a complementary subspace. Take a nonzero
+dual lattice element or a functional vanishing on its span.
+
+For $\ell\in E^*\setminus\{0\}$ and $w\ne0$ write
+\[
+           H_{w,\ell}(t)=\ell(twt).
+\]
+This homogeneous quadratic is nonzero. On $t=ab^\top$ it equals
+$(b^\top w a)\ell(ab^\top)$, a product of two nonzero polynomials
+in $a,b$. Hence it cannot be constant. The change
+$(w,\ell)\mapsto(cw,c^{-1}\ell)$ preserves $H$. Cover all possible
+forms by normalizing any one nonzero entry of $w$ to one.
+Each resulting parameter space is open in $\R^{2q-1}$.
+
+\begin{lemma}\label{chart}
+Let $D$ be open in $\R^d$ and let $\theta\mapsto H_\theta$
+be an analytic family of nonconstant polynomials of degree at
+most two on $E$ (the coefficients are real analytic).
+For independent admissible samples and any fixed
+$z_1,\ldots,z_{d+1}\in\R$, almost surely no $\theta\in D$
+satisfies
+\[
+           H_\theta(t_i)=z_i\quad (1\le i\le d+1).
+\]
+\end{lemma}
+\begin{proof}
+The bad event is Borel. Exhaust $D$ by compact sets and project
+the relatively closed incidence set over each compact parameter
+set. The projections are closed. For $d=0$ the assertion follows
+from admissibility. In higher dimensions treat the countably
+many connected components separately. On each choose one
+parameter. Almost surely the first equation fails at each of
+these chosen points. For such a first sample the analytic function
+$f(\theta)=H_\theta(t_1)-z_1$ is not identically zero on any
+component.
+
+
+At any zero of $f$ some derivative of finite order is nonzero
+by analyticity. Take one of least such order and remove one
+differentiation. The resulting derivative vanishes there with
+nonzero gradient. The regular zero sets of all these derivatives
+are covered by countably many analytic charts of dimension
+$d-1$ by the implicit function theorem and second countability.
+The charts may cover extra points, which is harmless.
+
+Restrict the family to each chart and apply induction to the
+remaining $d$ samples. Thus for each such first sample the
+section of the bad event has probability zero. Fubini gives the
+claim with no measurable choice of charts.
+\end{proof}
+Apply Lemma~\ref{chart} with $d=2q-1$ and take the countable
+union over integer target vectors and the finitely many
+normalizations. This proves sufficiency in Theorem~\ref{sharp}.
+
+\section{The lower bound}
+Index the entries of $t$ by $h=in+j$, $0\le i<m$, $0\le j<n$.
+Write $\ell(t)=\sum_h L_h t_{ij}$ and $W_h=w_{ji}$, with
+$h=in+j$ in each summand. Consider the rank-one curve
+\[
+       T(s)_{ij}=s^{in+j},\quad
+       H_{w,\ell}(T(s))=W(s)L(s),\qquad
+       W(s)=\sum_h W_hs^h,\quad L(s)=\sum_h L_hs^h .
+\]
+Indeed $T(s)$ is the outer product of $(s^{in})_i$ and $(s^j)_j$.
+Normalize $W_0=1$, and take the parameter point
+$W(s)=1$, $L(s)=s^{q-1}$. On this curve the derivative polynomials
+in the parameters $L_0,\dots,L_{q-1},W_1,\dots,W_{q-1}$
+are exactly
+\[
+            1,s,\ldots,s^{q-1},s^q,\ldots,s^{2q-2}.
+\]
+Thus the $2q-1$ derivatives are linearly independent homogeneous
+quadratics on $E$, also for $q=1$.
+
+
+For $1\le k\le2q-1$ the evaluation matrix of these derivatives
+on $t_1,\ldots,t_k$ has row rank $k$ almost surely. Given
+earlier independent rows, a nonzero vector annihilating them
+corresponds to a nonzero quadratic. The next sample avoids its
+zero set almost surely. This reasoning can be applied section
+by section since rank is Borel.
+
+The map from the normalized parameters to
+$(H_{w,\ell}(t_i))_{1\le i\le k}$ is therefore a submersion
+at the chosen parameter point. Its image contains an open set,
+hence a nonzero rational vector. Rescale $\ell$ by a common
+denominator. All the evaluations are now integral, which
+precludes \eqref{test}. The empty tuple fails trivially.
+
+\section{An explicit tuple}
+Use the same rank-one curve and set
+\[
+ t_i=i T(i)\quad(1\le i\le 2q-1),\qquad
+ t_{2q}=\beta T(\beta),\qquad \beta=2^{1/(2q+1)} .
+\]
+For nonzero $w,\ell$ the evaluations come from the nonzero
+polynomial $P(s)=s^2W(s)L(s)$, of degree at most $2q$.
+If its first $2q-1$ values are integers, interpolation of
+$P(s)/s^2$ at the distinct nonzero integer nodes gives rational
+coefficients. The last evaluation cannot be integral. Otherwise
+$P(s)-P(\beta)$ is a nonzero rational polynomial of degree
+at most $2q$ vanishing at a number of degree $2q+1$ by
+Eisenstein at two. This proves the deterministic assertion.
+For the first $2q-1$ nodes alone, $W=L=1$ already gives
+integer values. A rational tuple alone can never certify
+\eqref{test}, since a rational $w\ne0$ then gives generators
+in a common scaled integer lattice.
+\hfill$\square$
+
+
+\section{Application to the limiting translation}
+Here we use the hypotheses and constructions of Sections 2--7
+of~\cite{PerClocks}, in the branch with a nontrivial pair. We need
+only the pair before resampling, the kernel identity and the
+leaf classes. We spell out the dependence since the two lattice
+points may be singularly coupled.
+
+Write $u(x)$ for a lower shear and $v(w)$ for an upper shear.
+The stationary law $P$ of the source, auxiliary state and lattice
+is invariant under the step $F$ of~\cite{PerClocks}. Its leaf class
+$\sigma$ is a Radon measure up to positive scale on $E$ with
+zero in its support. Three facts from~\cite[Section~6]{PerClocks} are used.
+\begin{itemize}
+\item On a common conull set, two points on one lower-shear
+orbit over the same base have classes related by translation
+of the origin. This is simultaneous for all good pairs.
+\item Iterating the step with accumulated time $S$ and block
+rotation $k$ pushes the class by $e^S O_k$, where $O_k$ is
+the induced orthogonal action on $E$.
+\item At the point $u(x)z$ the centered class is a function
+of the past $p$, the auxiliary state $y$ and $z$ alone.
+\end{itemize}
+To check the first fact, lift $P$ by counting all representatives
+in the real matrix group. Weight by a strictly positive continuous
+integrable function, disintegrate over the base and the orbit
+$UG$ of a lift $G$ under left multiplication by the lower
+shear group, then divide out the weight. The resulting fiber
+measures are unique up to scale. Right lattice corrections and
+iterates give equivariance by uniqueness on a common conull set.
+A null set of lifts misses \emph{every} lift of almost every lattice
+by the counting construction. Thus two good endpoints can use
+representatives $G,u(t)G$ and the very same fiber measure. For
+the third fact, disintegrate the lift of $(p,y,z)$ first. Adjoining
+the future with its past kernel and applying $u(x)$ preserves
+the orbit and centered coordinates by commutativity. This
+recovers the original counting lift.
+
+
+\subsection*{Use the original future as the anchor}
+Choose $l$ uniform on $\{1,\ldots,N\}$. With the common past,
+the original future value $x_0$, the bounded displacement $w$
+and $r=\exp(-\sum_{j=-l+1}^0s_{\omega_j})$, the pair in~\cite[Section~7]{PerClocks} has
+\[
+        z'=u(-x_0)v(rw)u(x_0)z .
+\]
+For every fixed $l$ the original points have marginals $P$,
+and $\|w\|\ge\delta$ with probability at least a constant
+$c>0$ independent of $l$, for some $\delta>0$.
+Retain that pair. Draw $2q$ new futures independently from the
+past kernel, conditionally independent of all original data
+given $p$. Their values are $x_1,\ldots,x_{2q}$. For each
+$i=0,\ldots,2q$ use the pair $u(x_i)z,u(x_i)z'$ with its own
+source and the common $y$. Both marginals are $P$ for fixed
+$l$, by the kernel identity for the fresh draws and by construction
+for the original draw.
+
+The joint law of $(x_0,\ldots,x_{2q})$ is the same at every $N$,
+namely the mixture of $\kappa_p^{\otimes(2q+1)}$ over the past.
+Here $\kappa_p$ is the law of $x$ given $p$. Conditional on $p,x_0$
+the differences $t_i=x_i-x_0$ for $i>0$ are independent with
+admissible laws. Thus \eqref{test} holds almost surely. This
+Borel property persists in every joint weak limit retaining
+the tuple, simply because its marginal distribution is fixed.
+No independence from the other limiting coordinates is required.
+
+For each future separately, use its first time $j_i$ with
+$S_{j_i}\ge-\log r$ and set $B_i=r e^{S_{j_i}}O_{k_i}$ with
+$k_i$ the accumulated rotation. These similarities and their
+inverses lie in compact sets. For a fixed full source any given
+step is selected by at most $1+\lceil s_+/s_-\rceil$ choices
+of $l$, since the matching interval has length at most $s_+$
+and successive targets are at least $s_-$ apart.
+
+
+\subsection*{Taking one joint limit}
+Each endpoint with its class is dominated in law by a constant
+times the stationary graph law. Indeed for any nonnegative test
+average the fixed-$l$ marginal over $l$, group the terms
+by the selected step and use the multiplicity bound. There are
+at most $\lceil Ns_+/s_-\rceil+1$ possible steps, and $P$ is
+stationary. This domination gives tightness. It passes to weak
+limits by continuous tests, so each limiting endpoint is
+on its good graph, even though the graph need only be Borel.
+
+Normalize classes by a continuous compact bump positive near
+zero. Similarity action followed by normalization is continuous
+on these classes since the support contains zero. Pulling back
+the two endpoint classes by $B_i$ gives the same two classes
+$M_N,M_N'$ for every $i$, since this just dilates the initial
+classes by $1/r$. Retain all endpoints, classes, $B_i$, the
+tuple, $w$ and $r$ in one weak limit. The equalities between
+pullbacks persist by continuity. Write $M,M'$ for their limits.
+We have $r\to0$ in probability and $\Pr(\|w\|\ge\delta)\ge c$
+in the limit. No action by an infinite dilation is needed.
+
+Before propagation the relative matrix equals
+\[
+ u(t_i)v(rw)u(-t_i)=
+ \sm{I-rwt_i}{rw}{-rt_iwt_i}{I+rt_iw}.
+\]
+After propagation the upper block is $O(r^2)$, the diagonal
+errors are $O(r)$ and the lower block is $-B_i(t_iwt_i)$.
+Thus by continuity the limiting endpoints differ by exactly
+this lower shear. Recentering and pulling back give projectively
+$M'=(\tau_{t_iwt_i})_*M$ simultaneously, where $\tau_b(t)=t+b$.
+At $i=0$ the translation is zero, so $M'=M$. On $w\ne0$,
+Theorem~\ref{sharp} therefore gives relative invariance under
+a dense subgroup, hence all translations by continuity.
+This recovers the input to~\cite[Section~9]{PerClocks}. It proves no assertion
+about exceptional individual orbits.
+
+\section*{AI-Assistance Disclosure}
+Proof exploration, manuscript drafting, multi-role internal mathematical auditing, verification scripting, and \LaTeX{} typesetting were conducted with AI assistance (OpenAI Astra 6.3). All theorems and proofs in this paper are unconditional and do not rely on numerical or symbolic computation; the accompanying verification archive is provided solely as an independent sanity check on finite identities and instances. Independent human peer review and formal historical priority remain unestablished.
+
+\begin{thebibliography}{1}
+\bibitem{PerClocks} T. Peronvuo, \emph{Multiple Equidistribution at Variable Rates for Stationary Similarities and Single Toral Rays}, Preprint, 28 December 2026, Sections~2--9.
+\end{thebibliography}
+\end{document}
